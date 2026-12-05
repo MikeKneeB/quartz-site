@@ -29,24 +29,33 @@ jobs:
         with:
           name: gently-rotting-site
           path: public
-      - name: Package site as tar
-        run: tar -cvJf gently-rotting-site-${{ github.sha }}.tar.xz public
-      - name: Copy tar to Lightsail instance
-        uses: appleboy/scp-action@master
+      - name: Configure aws credentials
+        uses: aws-actions/configure-aws-credentials
         with:
-          host: gentlyrotting.online
-          username: ${{ secrets.LIGHTSAIL_USERNAME }}
-          key: ${{ secrets.LIGHTSAIL_KEY }}
-          port: 22
-          source: gently-rotting-site-*.tar.xz
-          target: "/home/${{ secrets.LIGHTSAIL_USERNAME }}/archive"
-      - name: Extract tar on Lightsail instance
-        uses: appleboy/ssh-action@master
-        with:
-          host: gentlyrotting.online
-          username: ${{ secrets.LIGHTSAIL_USERNAME }}
-          key: ${{ secrets.LIGHTSAIL_KEY }}
-          port: 22
-          script: |
-            file=$(ls -Art archive | tail -n1)
-            tar xvf archive/${file}
+          role-to-assume: arn:aws:iam::012277528358:role/github-quartz-site-actions
+          role-session-name: ${{ github.run_id }}
+          aws-region: eu-west-2
+      - name: Upload to S3
+        run: |
+          aws s3 sync public public s3://gently-rotting-quartz-012277528358-eu-west-2-an/
+      # - name: Package site as tar
+      #   run: tar -cvJf gently-rotting-site-${{ github.sha }}.tar.xz public
+      # - name: Copy tar to Lightsail instance
+      #   uses: appleboy/scp-action@master
+      #   with:
+      #     host: gentlyrotting.online
+      #     username: ${{ secrets.LIGHTSAIL_USERNAME }}
+      #     key: ${{ secrets.LIGHTSAIL_KEY }}
+      #     port: 22
+      #     source: gently-rotting-site-*.tar.xz
+      #     target: "/home/${{ secrets.LIGHTSAIL_USERNAME }}/archive"
+      # - name: Extract tar on Lightsail instance
+      #   uses: appleboy/ssh-action@master
+      #   with:
+      #     host: gentlyrotting.online
+      #     username: ${{ secrets.LIGHTSAIL_USERNAME }}
+      #     key: ${{ secrets.LIGHTSAIL_KEY }}
+      #     port: 22
+      #     script: |
+      #       file=$(ls -Art archive | tail -n1)
+      #       tar xvf archive/${file}
