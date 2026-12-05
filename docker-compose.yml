@@ -4,21 +4,21 @@ services:
       context: .
     volumes:
       # The  C O N T E N T
-      - ./content:/work/quartz/content:ro
+      - ./content:/work/quartz/content:z,ro
       # Custom configuration, and static files
-      - ./quartz.config.ts:/work/quartz/quartz.config.ts:ro
-      - ./quartz.layout.ts:/work/quartz/quartz.layout.ts:ro
-      - ./extra/static:/work/quartz/quartz/static:ro
+      - ./quartz.config.ts:/work/quartz/quartz.config.ts:z,ro
+      - ./quartz.layout.ts:/work/quartz/quartz.layout.ts:z,ro
+      - ./extra/static:/work/quartz/quartz/static:z,ro
 
       # Extra components
-      - ./extra/components:/work/quartz/quartz/extra:ro
+      - ./extra/components:/work/quartz/quartz/extra:z,ro
 
       # Custom CSS
-      - ./quartz_custom.scss:/work/quartz/quartz/styles/custom.scss:ro
-      - ./extra/styles:/work/quartz/quartz/styles/obsidian:ro
+      - ./quartz_custom.scss:/work/quartz/quartz/styles/custom.scss:z,ro
+      - ./extra/styles:/work/quartz/quartz/styles/obsidian:z,ro
 
       # Output directory
-      - ./public:/work/quartz/public
+      - ./public:/work/quartz/public:z
 
   quartz-live:
     build:
