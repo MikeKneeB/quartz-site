@@ -30,7 +30,7 @@ jobs:
           name: gently-rotting-site
           path: public
       - name: Configure aws credentials
-        uses: aws-actions/configure-aws-credentials
+        uses: aws-actions/configure-aws-credentials@v6
         with:
           role-to-assume: arn:aws:iam::012277528358:role/github-quartz-site-actions
           role-session-name: ${{ github.run_id }}
