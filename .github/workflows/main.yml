@@ -37,7 +37,7 @@ jobs:
           aws-region: eu-west-2
       - name: Upload to S3
         run: |
-          aws s3 sync public public s3://gently-rotting-quartz-012277528358-eu-west-2-an/
+          aws s3 sync public s3://gently-rotting-quartz-012277528358-eu-west-2-an/
       # - name: Package site as tar
       #   run: tar -cvJf gently-rotting-site-${{ github.sha }}.tar.xz public
       # - name: Copy tar to Lightsail instance
